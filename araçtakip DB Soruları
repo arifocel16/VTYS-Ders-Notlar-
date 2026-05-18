@@ -1,0 +1,51 @@
+
+SELECT DISTINCT M.Madi, M.Msoyadi
+FROM Musteri M
+INNER JOIN Satis S ON M.Mno = S.Mno;
+
+SELECT M.Madi, M.Msoyadi, A.Marka, A.Model
+FROM Alim Al
+JOIN Musteri M ON Al.Mno = M.Mno
+JOIN Arac A ON Al.Aracno = A.Aracno;
+
+SELECT M.Madi, M.Msoyadi, COUNT(Al.Aracno) AS Alinan_Arac_Sayisi
+FROM Musteri M
+LEFT JOIN Alim Al ON M.Mno = Al.Mno
+GROUP BY M.Madi, M.Msoyadi, M.Mno;
+
+SELECT DISTINCT A.Marka, A.Model
+FROM Satis S
+JOIN Arac A ON S.Aracno = A.Aracno;
+
+SELECT
+(SELECT SUM(Sfiyat) FROM Satis) AS Toplam_Satis,
+(SELECT SUM(Afiyat) FROM Alim) AS Toplam_Alim,
+((SELECT SUM(Afiyat) FROM Alim)-(SELECT SUM(Sfiyat) FROM Satis)) AS Fark;
+
+SELECT * FROM Arac
+WHERE Aracno NOT IN (SELECT Aracno FROM Satis);
+
+SELECT A.Marka, A.Model, AVG(S.Sfiyat) AS Ortalama_Satis_Fiyati
+FROM Satis S
+JOIN Arac A ON S.Aracno = A.Aracno
+GROUP BY A.Marka, A.Model, A.Aracno;
+
+SELECT A.Marka, A.Model, 
+COUNT(DISTINCT Al.Alimno) AS Alim_Sayisi, 
+COUNT(DISTINCT S.Satno) AS Satis_Sayisi
+FROM Arac A
+INNER JOIN Alim Al ON A.Aracno = Al.Aracno
+INNER JOIN Satis S ON A.Aracno = S.Aracno
+GROUP BY A.Marka, A.Model;
+
+SELECT M.Madi, M.Msoyadi, A.Marka, A.Model, S.Sfiyat
+FROM Satis S
+JOIN Musteri M ON S.Mno = M.Mno
+JOIN Arac A ON S.Aracno = A.Aracno
+WHERE S.Sfiyat > 20000;
+
+SELECT A.Marka, A.Model, A.Plaka, M.Madi, M.Msoyadi, M.Madres
+FROM Satis S
+JOIN Musteri M ON S.Mno = M.Mno
+JOIN Arac A ON S.Aracno = A.Aracno
+WHERE M.Madres LIKE '%Tokat%';
